@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import nltk
 import string
+import ssl
 
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
@@ -9,13 +10,21 @@ from nltk.tokenize import word_tokenize
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+# SSL Fix for Streamlit Cloud
+try:
+    _create_unverified_https_context = ssl._create_unverified_context
+except AttributeError:
+    pass
+else:
+    ssl._create_default_https_context = _create_unverified_https_context
+
 # Download NLTK data
 nltk.download('punkt_tab')
 nltk.download('punkt')
 nltk.download('stopwords')
 
 # Load FAQ dataset
-df = pd.read_csv("faqs.csv")
+df = pd.read_csv("FAQ_Chatbot_Project/faqs.csv")
 
 # Text preprocessing function
 def preprocess_text(text):
